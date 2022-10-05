@@ -232,7 +232,7 @@ class BlackTestCase(BlackBaseTestCase):
         sys.settrace(None)
         self.assertFormatEqual(expected, actual)
         black.assert_equivalent(source, actual)
-        black.assert_stable(source, actual, black.FileMode())
+        black.assert_stable(source, actual, DEFAULT_MODE)
 
     def test_pep_572_version_detection(self) -> None:
         source, _ = read_data("py_38", "pep_572")
