@@ -1,37 +1,28 @@
 import itertools
 import sys
 from dataclasses import dataclass, field
-from typing import (
-    Callable,
-    Dict,
-    Iterator,
-    List,
-    Optional,
-    Sequence,
-    Tuple,
-    TypeVar,
-    cast,
-)
+from typing import Callable, Dict, Iterator, List, Optional, Sequence, Tuple, TypeVar, cast
 
 from black.brackets import DOT_PRIORITY, BracketTracker
 from black.mode import Mode, Preview
 from black.nodes import (
-    BRACKETS,
-    CLOSING_BRACKETS,
-    OPENING_BRACKETS,
-    STANDALONE_COMMENT,
-    TEST_DESCENDANTS,
-    child_towards,
-    is_import,
-    is_multiline_string,
-    is_one_sequence_between,
-    is_type_comment,
-    replace_child,
-    syms,
-    whitespace,
+  BRACKETS,
+  CLOSING_BRACKETS,
+  OPENING_BRACKETS,
+  STANDALONE_COMMENT,
+  TEST_DESCENDANTS,
+  child_towards,
+  is_import,
+  is_multiline_string,
+  is_one_sequence_between,
+  is_type_comment,
+  replace_child,
+  syms,
+  whitespace,
 )
 from blib2to3.pgen2 import token
 from blib2to3.pytree import Leaf, Node
+
 
 # types
 T = TypeVar("T")
@@ -432,7 +423,7 @@ class Line:
         if not self:
             return "\n"
 
-        indent = "    " * self.depth
+        indent = "  " * self.depth
         leaves = iter(self.leaves)
         first = next(leaves)
         res = f"{first.prefix}{indent}{first.value}"
